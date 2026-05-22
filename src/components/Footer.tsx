@@ -15,13 +15,17 @@ export default function Footer({ onTabChange, lang }: FooterProps) {
 
   return (
     <footer className="bg-neutral-900 text-neutral-400 text-sm border-t-4 border-rose-600 mt-auto">
-      {/* Upper Footer section: 4-column link tree */}
-      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {/* Upper Footer section: 3-column link tree */}
+      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-8 h-8 bg-rose-600 rounded-full flex items-center justify-center font-bold text-white text-xs">
-              PICC
-            </div>
+            <img
+              src="https://companieslogo.com/img/orig/601319.SS-e1539389.png"
+              alt="PICC Logo"
+              className="h-8 w-auto object-contain bg-white p-1 rounded shrink-0"
+              id="picc-footer-logo-img"
+              referrerPolicy="no-referrer"
+            />
             <span className="text-white font-bold font-sans tracking-wide">
               {lang === 'zh' ? '中國人民保險（香港）' : 'PICC HONG KONG'}
             </span>
@@ -67,15 +71,6 @@ export default function Footer({ onTabChange, lang }: FooterProps) {
                 className="hover:text-white transition hover:underline"
               >
                 「人保全球伴」海外旅遊險
-              </button>
-            </li>
-            <li>
-              <button
-                id="footer-hzmb-btn"
-                onClick={() => onTabChange('hzmb')}
-                className="hover:text-amber-400 transition hover:underline font-semibold"
-              >
-                🌌 港珠澳大橋「等效先認」車險
               </button>
             </li>
           </ul>
@@ -125,33 +120,7 @@ export default function Footer({ onTabChange, lang }: FooterProps) {
           </ul>
         </div>
 
-        <div className="space-y-4">
-          <h3 className="text-white font-semibold text-[13px] border-l-2 border-rose-600 pl-2">
-            {lang === 'zh' ? '總部聯絡聯絡渠道' : 'Contact Us Channels'}
-          </h3>
-          <ul className="space-y-3.5 text-xs text-neutral-500 font-mono">
-            <li className="flex items-start gap-2">
-              <MapPin className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-              <span className="leading-snug">
-                {lang === 'zh'
-                  ? '香港中環德輔道中141號中保集團大廈15樓'
-                  : '15/F, China Insurance Group Building, 141 Des Voeux Road Central, Hong Kong'}
-              </span>
-            </li>
-            <li className="flex items-center gap-2">
-              <Phone className="w-4 h-4 text-rose-500 shrink-0" />
-              <span>(852) 2517 2333</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <Printer className="w-4 h-4 text-rose-500 shrink-0" />
-              <span>(852) 2540 6266</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <Mail className="w-4 h-4 text-rose-500 shrink-0" />
-              <span className="hover:text-white transition">info@picchk.com</span>
-            </li>
-          </ul>
-        </div>
+
       </div>
 
       {/* Middle Footer: regulatory disclaimer text required by HKIA */}

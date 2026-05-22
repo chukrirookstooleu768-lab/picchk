@@ -13,11 +13,9 @@ import {
 
 import Header from './components/Header.tsx';
 import Footer from './components/Footer.tsx';
-import HZMBCalculator from './components/HZMBCalculator.tsx';
 import ProductCalculator from './components/ProductCalculator.tsx';
 import CustomerServiceHub from './components/CustomerServiceHub.tsx';
 import AboutUsPage from './components/AboutUsPage.tsx';
-import ContactUsPage from './components/ContactUsPage.tsx';
 
 import { INSURANCE_PRODUCTS } from './data.ts';
 import { InsuranceCategory, InsuranceProduct } from './types.ts';
@@ -38,16 +36,6 @@ export default function App() {
       buttonText: '了解我們產品',
       actionTab: 'products-personal',
       bgGradient: 'from-neutral-900 via-rose-950 to-neutral-900',
-    },
-    {
-      title: '等效先認 · 港車北上',
-      engTitle: 'Equivalent Recognition · Northbound HK Car',
-      desc: '一單落實粵港澳三地法定保障，專屬跨境理賠救援，港車大橋出行優質之選。',
-      engDesc: 'One simple policy fulfilling cross-border legal liabilities. Best HZMB companion for HK car owners.',
-      badge: '大灣區明星跨境產品',
-      buttonText: '立即試算大橋保費',
-      actionTab: 'hzmb',
-      bgGradient: 'from-blue-950 via-neutral-900 to-rose-950',
     },
     {
       title: '「卓越家居」· 全家溫暖伴',
@@ -170,9 +158,9 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Core Portals Section (3-Column Grid) */}
+              {/* Core Portals Section (2-Column Grid) */}
               <div className="max-w-7xl mx-auto px-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 -mt-16 relative z-20">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 -mt-16 relative z-20">
                   
                   {/* Portal 1: Personal */}
                   <div
@@ -214,31 +202,6 @@ export default function App() {
                     </span>
                   </div>
 
-                  {/* Portal 3: Highlight FLAGSHIP: HZMB Crossing */}
-                  <div
-                    id="portal-card-hzmb"
-                    onClick={() => setCurrentTab('hzmb')}
-                    className="bg-neutral-900 border border-neutral-800 p-6 rounded-2xl shadow-md hover:shadow-xl hover:border-rose-600 hover:bg-neutral-950 transition-all cursor-pointer flex flex-col justify-between group h-64 text-white relative overflow-hidden"
-                  >
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-[radial-gradient(ellipse_at_top_right,rgba(194,26,26,0.25),rgba(0,0,0,0))] pointer-events-none" />
-                    
-                    <div className="space-y-3 relative z-10">
-                      <div className="w-10 h-10 rounded-lg bg-rose-600 flex items-center justify-center text-white group-hover:scale-110 transition-transform">
-                        <Car className="w-5 h-5 shrink-0" />
-                      </div>
-                      <h3 className="font-extrabold text-sm text-white flex items-center gap-2">
-                        港珠澳大橋合規車車險 (HZMB)
-                        <span className="bg-rose-600 text-[8.5px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider text-white">等效先認</span>
-                      </h3>
-                      <p className="text-xs text-neutral-400 leading-relaxed font-sans">
-                        首創香港粵兩地一網通「等效先認」。香港本地私家車經大橋「港車北上」廣東省內旅行，一體化理賠，雙向守護。
-                      </p>
-                    </div>
-                    <span className="text-xs font-semibold text-rose-450 flex items-center gap-1 group-hover:gap-2 transition-all relative z-10">
-                      <span>大橋保險配置門戶</span> <ChevronRight className="w-4 h-4" />
-                    </span>
-                  </div>
-
                 </div>
               </div>
 
@@ -256,17 +219,17 @@ export default function App() {
                       {
                         title: '澄清聲明 - 防範偽冒人保香港官方網站與詐騙短訊提示',
                         date: '2026-05-18',
-                        content: '本公司鄭重聲明，中國人民保險（香港）有限公司唯一的香港認可域名為 picchk.net 和 picchk.com。近日有不合規的微信公眾號及偽冒域名企圖獲取用戶電話、車牌等信息，我司已向香港保監局及香港警務處通報，請廣大市民切勿受騙輕信。如有諮詢請直接撥打 2517 2333。',
+                        content: '本公司鄭重聲明，中國人民保險（香港）有限公司唯一的香港認可域名為 picchk.net 和 picchk.com。近日有不合規的微信公眾號及偽冒域名企圖獲取用戶電話、車牌等信息，我司已向香港保監局及香港警務處通報，請廣大市民切勿受騙輕信。',
                       },
                       {
-                        title: '全力支持港私家車「港車北上」大橋「等效先認」車險服務落地',
+                        title: '全新智能核心保險估值與線上服務門戶全新發佈',
                         date: '2026-05-10',
-                        content: '為全面融入國家大灣區戰略體系發展，人保香港特別增設「港車一體化」保障條約。車主於香港本地核發汽車全險時，可以直接附加擴展廣東省交強險，不需多次申核，不需多次報保。大橋北上，一路無憂。',
+                        content: '人保香港隆重推出的全新線上估值服務。市民可在個人及家庭保險頁面使用多維智能估算引擎，快速比對家居、汽車及海外出行等多種保障，幾步快速生成合規方案登記，體驗數智化保險卓越便利。',
                       },
                       {
                         title: '中國人民保險(香港)榮獲「深港跨境金融對接服務」卓越中資名錄',
                         date: '2026-04-25',
-                        content: '在香港中資特別金融論壇中，我司因提供靈活高保額跨境商業大額火險和利潤險，助力中資在亞太及香港總部平穩度過各類自然災害，榮膺深港一體化卓越服務大獎。深表多謝廣大企業伴。',
+                        content: '在香港中資特別金融論壇中，我司因提供靈活高保額跨境商業大額火險 and 利潤險，助力中資在亞太及香港總部平穩度過各類自然災害，榮膺深港一體化卓越服務大獎。深表多謝廣大企業伴。',
                       }
                     ].map((item, idx) => (
                       <div key={idx} className="py-3.5 flex items-start gap-4 flex-wrap sm:flex-nowrap">
@@ -298,7 +261,7 @@ export default function App() {
                   </div>
 
                   <p className="text-xs text-neutral-500 leading-relaxed font-sans font-medium">
-                    中國人民保險集團創自1949年，作爲新中國保險業的「長子」，歷經數十年風雨磨礪，財務資質高增長，資本實力宏大。
+                     中國人民保險集團創自1949年，作爲新中國保險業的「長子」，歷經數十年風雨磨礪，財務資質高增長，資本實力宏大。
                   </p>
 
                   <div className="space-y-3 font-medium">
@@ -312,7 +275,7 @@ export default function App() {
                     </div>
                     <div className="flex gap-2.5 items-start text-xs text-neutral-700">
                       <span className="bg-rose-100 text-rose-700 font-bold p-1 rounded leading-none text-[10px]">創研</span>
-                      <p className="leading-snug">率先創新研發大橋跨境等效先認，便利兩地人民交通。</p>
+                      <p className="leading-snug">率先研發推出全新智能保費估值引擎，便利本地客戶自選保障。</p>
                     </div>
                   </div>
                 </div>
@@ -473,12 +436,12 @@ export default function App() {
                       <button
                         id={`corp-btn-contact-${p.id}`}
                         onClick={() => {
-                          setCurrentTab('contact');
+                          alert('感謝關注！您的企業投保意願登記已成功接收，請保留此產品條例參考。');
                         }}
                         className="w-full mt-4 bg-neutral-900 hover:bg-rose-600 text-white font-semibold text-xs py-2 px-4 rounded transition flex items-center justify-center gap-1 cursor-pointer"
                       >
-                        <FileText className="w-4 h-4" />
-                        <span>聯絡企業核保主管</span>
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>登記投保意向</span>
                       </button>
                     </div>
                   </div>
@@ -487,24 +450,10 @@ export default function App() {
             </motion.div>
           )}
 
-          {/* ================ HZMB CAR CROSSING TAB ================ */}
-          {currentTab === 'hzmb' && (
-            <div className="max-w-7xl mx-auto px-6 py-12">
-              <HZMBCalculator lang={lang} />
-            </div>
-          )}
-
           {/* ================ SERVICES / CLAIMS HUB TAB ================ */}
           {currentTab === 'services' && (
             <div className="max-w-7xl mx-auto px-6 py-12">
               <CustomerServiceHub />
-            </div>
-          )}
-
-          {/* ================ CONTACT US TAB ================ */}
-          {currentTab === 'contact' && (
-            <div className="max-w-7xl mx-auto px-6 py-12">
-              <ContactUsPage />
             </div>
           )}
 

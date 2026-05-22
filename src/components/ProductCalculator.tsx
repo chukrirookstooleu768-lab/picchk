@@ -313,12 +313,12 @@ export default function ProductCalculator({ product, lang }: ProductCalculatorPr
             <button
               id="calc-contact-agent-btn"
               onClick={() => {
-                alert('感謝投保預選！人保香港代理專員將在 1 個工作日內向您的聯絡電郵發送正式承保文件及付款連結。');
+                alert('感謝投保預選！您的預選配置已成功登記，請妥善保存您的配置方案。');
               }}
               className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded text-xs transition flex items-center justify-center gap-1 cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5" />
-              <span>聯絡代理出單</span>
+              <span>送出投保預選申請</span>
             </button>
           </div>
         </div>

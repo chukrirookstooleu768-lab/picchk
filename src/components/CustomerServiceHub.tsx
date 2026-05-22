@@ -33,22 +33,14 @@ export default function CustomerServiceHub() {
   return (
     <div className="space-y-8 animate-fade-in">
       {/* Upper banner section */}
-      <div className="bg-rose-50 border border-rose-100 p-6 rounded-2xl flex flex-col md:flex-row gap-5 items-center justify-between">
-        <div>
-          <h2 className="text-lg font-bold text-rose-900 flex items-center gap-1.5">
-            <PhoneCall className="w-5 h-5 text-rose-600 shrink-0" />
-            <span>人保大會堂：全天候客戶保障服務中心</span>
-          </h2>
-          <p className="text-xs text-rose-800 mt-1 max-w-2xl leading-relaxed">
-            在這裡，您可以下載最新修訂的理賠申請與變更表格，解答投保中的各種疑難雜症，或直接跟進您已呈報案子的最新審查賠償進度。
-          </p>
-        </div>
-        <div className="flex gap-4">
-          <div className="text-center bg-white p-3.5 px-5 rounded-xl border border-rose-100 shadow-sm">
-            <span className="text-xs text-neutral-400 font-medium block uppercase tracking-wider">全港報案熱線</span>
-            <strong className="text-rose-600 text-lg font-mono leading-none block mt-1">(852) 2517 2333</strong>
-          </div>
-        </div>
+      <div className="bg-rose-50 border border-rose-100 p-6 rounded-2xl">
+        <h2 className="text-lg font-bold text-rose-900 flex items-center gap-1.5">
+          <FileText className="w-5 h-5 text-rose-600 shrink-0" />
+          <span>人保大會堂：全天候客戶保障服務中心</span>
+        </h2>
+        <p className="text-xs text-rose-800 mt-1 max-w-2xl leading-relaxed">
+          在這裡，您可以下載最新修訂的理賠申請與變更表格，解答投保中的各種疑難雜症，或直接跟進您已呈報案子的最新審查賠償進度。
+        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

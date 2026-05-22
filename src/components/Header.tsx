@@ -21,9 +21,7 @@ export default function Header({ currentTab, onTabChange, lang, setLang }: Heade
     { id: 'home', label: '首頁', engLabel: 'Home' },
     { id: 'about', label: '關於我們', engLabel: 'About Us' },
     { id: 'products', label: '保險產品', engLabel: 'Insurance Products', hasSub: true },
-    { id: 'hzmb', label: '港珠澳大橋保險', engLabel: 'HZMB Insurance', highlight: true },
     { id: 'services', label: '客戶服務', engLabel: 'Customer Service' },
-    { id: 'contact', label: '聯絡我們', engLabel: 'Contact Us' },
   ];
 
   const handleNavClick = (tabId: string) => {
@@ -37,42 +35,28 @@ export default function Header({ currentTab, onTabChange, lang, setLang }: Heade
       {/* Upper bar: utility & hotlines */}
       <div className="bg-neutral-50 border-b border-neutral-100 text-xs text-neutral-600 font-mono py-1.5 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1 text-neutral-500">
-              <Phone className="w-3.5 h-3.5 text-rose-600" />
-              <span>客戶熱線 / 報案電話:</span>
-              <strong className="text-neutral-800 hover:text-rose-600 transition">(852) 2517 2333</strong>
-            </span>
-            <span className="hidden sm:inline text-neutral-300">|</span>
-            <span className="hidden sm:inline text-neutral-500">
-              辦公時間: 週一至週五 09:00 - 17:45
-            </span>
-          </div>
+          <span className="flex items-center gap-1 text-amber-700 bg-amber-50 border border-amber-200/50 px-2 py-0.5 rounded text-[10px] font-sans">
+            <Award className="w-3 h-3 text-amber-600" />
+            <span>PICC 創立於 1949 年 · 世界500強企業</span>
+          </span>
 
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1 text-amber-700 bg-amber-50 border border-amber-200/50 px-2 py-0.5 rounded text-[10px] font-sans">
-              <Award className="w-3 h-3 text-amber-600" />
-              <span>PICC 創立於 1949 年 · 世界500強企業</span>
-            </span>
-
-            <div className="flex items-center gap-1.5 border-l border-neutral-200 pl-3">
-              <Globe className="w-3.5 h-3.5 text-neutral-400" />
-              <button
-                id="lang-btn-zh"
-                onClick={() => setLang('zh')}
-                className={`transition px-1 ${lang === 'zh' ? 'text-rose-600 font-semibold underline underline-offset-4' : 'hover:text-neutral-900'}`}
-              >
-                繁
-              </button>
-              <span className="text-neutral-300">/</span>
-              <button
-                id="lang-btn-en"
-                onClick={() => setLang('en')}
-                className={`transition px-1 ${lang === 'en' ? 'text-rose-600 font-semibold underline underline-offset-4' : 'hover:text-neutral-900'}`}
-              >
-                EN
-              </button>
-            </div>
+          <div className="flex items-center gap-1.5">
+            <Globe className="w-3.5 h-3.5 text-neutral-400" />
+            <button
+              id="lang-btn-zh"
+              onClick={() => setLang('zh')}
+              className={`transition px-1 ${lang === 'zh' ? 'text-rose-600 font-semibold underline underline-offset-4' : 'hover:text-neutral-900'}`}
+            >
+              繁
+            </button>
+            <span className="text-neutral-300">/</span>
+            <button
+              id="lang-btn-en"
+              onClick={() => setLang('en')}
+              className={`transition px-1 ${lang === 'en' ? 'text-rose-600 font-semibold underline underline-offset-4' : 'hover:text-neutral-900'}`}
+            >
+              EN
+            </button>
           </div>
         </div>
       </div>
@@ -85,15 +69,13 @@ export default function Header({ currentTab, onTabChange, lang, setLang }: Heade
           className="flex items-center gap-3 cursor-pointer select-none shrink-0"
           onClick={() => handleNavClick('home')}
         >
-          {/* Authentic SVG stylized logo based on PICC circle-shield badge design */}
-          <div className="relative w-11 h-11 bg-rose-600 rounded-full flex items-center justify-center p-1.5 shadow-sm border border-rose-700">
-            <span className="text-white font-extrabold tracking-tighter text-[13px] font-serif leading-none flex flex-col items-center">
-              <span>PICC</span>
-              <span className="text-[7.5px] -mt-0.5 font-sans font-medium tracking-normal text-amber-300 opacity-90">香港</span>
-            </span>
-            {/* Custom vector patterns represent China insurance shield */}
-            <div className="absolute inset-0.5 border border-amber-400/30 rounded-full pointer-events-none" />
-          </div>
+          <img
+            src="https://companieslogo.com/img/orig/601319.SS-e1539389.png"
+            alt="PICC Logo"
+            className="h-10 w-auto object-contain shrink-0"
+            id="picc-header-logo-img"
+            referrerPolicy="no-referrer"
+          />
 
           <div className="flex flex-col">
             <h1 className="text-rose-600 font-extrabold tracking-tight text-lg sm:text-xl font-sans flex items-center gap-1">
@@ -169,11 +151,8 @@ export default function Header({ currentTab, onTabChange, lang, setLang }: Heade
                   currentTab === item.id
                     ? 'text-rose-700 bg-rose-50/50 font-bold shadow-sm'
                     : 'text-neutral-700 hover:text-rose-600 hover:bg-neutral-50'
-                } ${item.highlight ? 'border border-rose-200 text-rose-600 pl-3 pr-4 flex items-center gap-1.5 hover:border-rose-400 hover:bg-rose-50/30 font-semibold' : ''}`}
+                }`}
               >
-                {item.highlight && <span className="absolute -top-1 right-2 w-2 h-2 rounded-full bg-rose-600 animate-ping" />}
-                {item.highlight && <span className="absolute -top-1 right-2 w-2 h-2 rounded-full bg-rose-600" />}
-                {item.highlight && lang === 'zh' ? '🌉' : ''}
                 {lang === 'zh' ? item.label : item.engLabel}
               </button>
             );
@@ -234,7 +213,6 @@ export default function Header({ currentTab, onTabChange, lang, setLang }: Heade
                   }`}
                 >
                   <span>{lang === 'zh' ? item.label : item.engLabel}</span>
-                  {item.highlight && <span className="bg-rose-900 text-white text-[9px] px-2 py-0.5 rounded-full font-sans tracking-wide">HOT 大橋車險 🌉</span>}
                 </button>
               );
             })}
