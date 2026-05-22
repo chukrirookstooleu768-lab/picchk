@@ -1,0 +1,6 @@
+{
+  "name": "中國人民保險（香港）有限公司 | PICC Hong Kong",
+  "description": "提供全面的個人及企業保險產品，包括家居保險、汽車保險、旅遊保險、港珠澳大橋車險等。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
