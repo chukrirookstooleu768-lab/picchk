@@ -30,22 +30,29 @@ export default function App() {
     {
       title: '追求卓越，溫暖同行',
       engTitle: 'Pursuing Excellence, Walking with Warmth',
-      desc: '人保香港門戶網站全新尊貴改版，守護家庭與企業每一份重託，安全穩健，行穩致遠。',
-      engDesc: 'PICC Hong Kong web portal newly upgraded. Guarding every trust of families and corporates since inception.',
+      subTitle: '人保香港 — 您的可靠保險夥伴',
+      engSubTitle: 'PICC Hong Kong — Your Reliable Insurance Partner',
+      desc: '為個人及企業提供全面的保險保障方案',
+      engDesc: 'Providing comprehensive insurance protection solutions for individuals and enterprises.',
       badge: '領先中資一般保險品牌',
-      buttonText: '了解我們產品',
-      actionTab: 'products-personal',
-      bgGradient: 'from-neutral-900 via-rose-950 to-neutral-900',
+      buttons: [
+        { text: '港珠澳大橋保險', engText: 'HZMB Auto Insurance', tab: 'products-personal', isOrange: true },
+        { text: '北上醫無憂跨境醫療險', engText: 'Cross-Border Medical Care', tab: 'products-personal', isOrange: false }
+      ],
+      bgImage: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=2076&auto=format&fit=crop',
     },
     {
       title: '「卓越家居」· 全家溫暖伴',
       engTitle: 'Excellence Home Combined Protection',
-      desc: '承保颱風、火災及全屋水管爆裂外物，特設高額公眾家庭責任，每天只需低至港幣二元。',
-      engDesc: 'Fulfilling comprehensive household safety, temporary accommodation and high family public liabilities.',
+      subTitle: '承保颱風、火災及全屋水管爆裂外物',
+      engSubTitle: 'Fulfilling comprehensive household safety',
+      desc: '特設高額公眾家庭責任，每天只需低至港幣二元。',
+      engDesc: 'Fulfilling comprehensive household safety, temporary accommodation and family liabilities from HKD 2/day.',
       badge: '香港家庭熱推保障',
-      buttonText: '快速家居保費估計',
-      actionTab: 'products-personal',
-      bgGradient: 'from-rose-950 via-neutral-900 to-amber-950',
+      buttons: [
+        { text: '立即試算家居保障額', engText: 'Estimate Home Premium', tab: 'products-personal', isOrange: true }
+      ],
+      bgImage: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2069&auto=format&fit=crop',
     }
   ];
 
@@ -97,9 +104,23 @@ export default function App() {
               className="space-y-12 pb-16"
             >
               {/* Carousel Hero Slider */}
-              <div className="relative h-[26rem] sm:h-[30rem] bg-neutral-950 overflow-hidden select-none">
+              <div className="relative h-[28rem] sm:h-[32rem] bg-neutral-950 overflow-hidden select-none">
                 <div className="absolute inset-0 z-0">
-                  <div className={`w-full h-full bg-gradient-to-r ${slides[currentSlide].bgGradient} flex items-center transition-all duration-1000`} />
+                  {slides[currentSlide].bgImage ? (
+                    <>
+                      <img
+                        src={slides[currentSlide].bgImage}
+                        alt="Hero mountain background"
+                        className="w-full h-full object-cover select-none pointer-events-none transition-all duration-1000 scale-102"
+                        referrerPolicy="no-referrer"
+                      />
+                      {/* Dark blue tint gradient overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/70 to-slate-900/40 mix-blend-multiply" />
+                      <div className="absolute inset-0 bg-slate-950/30" />
+                    </>
+                  ) : (
+                    <div className="w-full h-full bg-slate-900" />
+                  )}
                 </div>
 
                 <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center animate-fade-in">
@@ -107,21 +128,33 @@ export default function App() {
                     <span className="inline-block bg-rose-600/30 border border-rose-500/40 text-[9px] sm:text-[10px] font-bold text-rose-300 px-2.5 py-0.5 sm:py-1 rounded-full uppercase tracking-wider font-sans">
                       {slides[currentSlide].badge}
                     </span>
-                    <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-sans leading-tight">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-sans leading-none animate-slide-up">
                       {lang === 'zh' ? slides[currentSlide].title : slides[currentSlide].engTitle}
                     </h2>
+                    {slides[currentSlide].subTitle && (
+                      <p className="text-lg sm:text-2xl font-bold text-neutral-100 tracking-wide font-sans pt-1">
+                        {lang === 'zh' ? slides[currentSlide].subTitle : slides[currentSlide].engSubTitle}
+                      </p>
+                    )}
                     <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-sans font-medium max-w-xl pb-2">
                       {lang === 'zh' ? slides[currentSlide].desc : slides[currentSlide].engDesc}
                     </p>
-                    <div className="pt-1">
-                      <button
-                        id="carousel-action-btn"
-                        onClick={() => setCurrentTab(slides[currentSlide].actionTab)}
-                        className="bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs py-2.5 px-6 rounded-lg shadow transition flex items-center gap-1 cursor-pointer"
-                      >
-                        <span>{slides[currentSlide].buttonText}</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
+                    <div className="flex flex-wrap gap-3 pt-1">
+                      {slides[currentSlide].buttons.map((btn, bIdx) => (
+                        <button
+                          key={bIdx}
+                          id={`banner-btn-${bIdx}`}
+                          onClick={() => setCurrentTab(btn.tab)}
+                          className={`px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm ${
+                            btn.isOrange
+                              ? 'bg-[#e04300] hover:bg-[#c83a00] text-white hover:shadow-md'
+                              : 'bg-white/10 hover:bg-white/20 text-white border border-white/20 hover:border-white/45 backdrop-blur-sm'
+                          }`}
+                        >
+                          <span>{lang === 'zh' ? btn.text : btn.engText}</span>
+                          <ChevronRight className="w-4 h-4 shrink-0" />
+                        </button>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -264,18 +297,30 @@ export default function App() {
                      中國人民保險集團創自1949年，作爲新中國保險業的「長子」，歷經數十年風雨磨礪，財務資質高增長，資本實力宏大。
                   </p>
 
-                  <div className="space-y-3 font-medium">
-                    <div className="flex gap-2.5 items-start text-xs text-neutral-700">
-                      <span className="bg-rose-100 text-rose-700 font-bold p-1 rounded leading-none text-[10px]">求實</span>
-                      <p className="leading-snug">實事求是，以真誠賠款、透明條款化解企業行車疑慮。</p>
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-3">
+                      <span className="bg-rose-100 text-rose-700 font-bold text-[11px] px-2 py-0.5 rounded-md shrink-0 w-12 text-center select-none font-sans">
+                        求實
+                      </span>
+                      <p className="text-xs text-neutral-600 leading-relaxed font-sans pt-0.5 font-medium">
+                        實事求是，以真誠賠款、透明條款化解企業行車疑慮。
+                      </p>
                     </div>
-                    <div className="flex gap-2.5 items-start text-xs text-neutral-700">
-                      <span className="bg-rose-100 text-rose-700 font-bold p-1 rounded leading-none text-[10px]">誠信</span>
-                      <p className="leading-snug">人保誠信如一，遵守兩地保險條例法規，防範假冒與欺詐。</p>
+                    <div className="flex items-start gap-3">
+                      <span className="bg-rose-100 text-rose-700 font-bold text-[11px] px-2 py-0.5 rounded-md shrink-0 w-12 text-center select-none font-sans">
+                        誠信
+                      </span>
+                      <p className="text-xs text-neutral-600 leading-relaxed font-sans pt-0.5 font-medium">
+                        人保誠信如一，遵守兩地保險條例法規，防範假冒與欺詐。
+                      </p>
                     </div>
-                    <div className="flex gap-2.5 items-start text-xs text-neutral-700">
-                      <span className="bg-rose-100 text-rose-700 font-bold p-1 rounded leading-none text-[10px]">創研</span>
-                      <p className="leading-snug">率先研發推出全新智能保費估值引擎，便利本地客戶自選保障。</p>
+                    <div className="flex items-start gap-3">
+                      <span className="bg-rose-100 text-rose-700 font-bold text-[11px] px-2 py-0.5 rounded-md shrink-0 w-12 text-center select-none font-sans">
+                        創研
+                      </span>
+                      <p className="text-xs text-neutral-600 leading-relaxed font-sans pt-0.5 font-medium">
+                        率先研發推出全新智能保費估值引擎，便利本地客戶自選保障。
+                      </p>
                     </div>
                   </div>
                 </div>
