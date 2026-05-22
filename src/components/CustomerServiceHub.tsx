@@ -124,19 +124,19 @@ export default function CustomerServiceHub() {
               呈報意外後，您可以輸入您的投保核准單號（以 <strong>PICC-</strong> 開頭，如 <strong>PICC-100293</strong>），即時追溯本理賠案件從接案、案發現場勘驗、金額審定到最終開立賠款支票的完整流程。
             </p>
 
-            <form onSubmit={handleTrackClaim} className="flex gap-2">
+            <form onSubmit={handleTrackClaim} className="flex flex-col sm:flex-row gap-2">
               <input
                 id="tracker-policy-input"
                 type="text"
                 placeholder="例如: PICC-100293"
                 value={policyNo}
                 onChange={(e) => setPolicyNo(e.target.value)}
-                className="flex-1 text-xs border border-neutral-200 bg-white p-2 rounded focus:border-rose-500 outline-none uppercase font-mono font-bold font-semibold"
+                className="w-full sm:flex-1 text-xs border border-neutral-200 bg-white p-2.5 rounded focus:border-rose-500 outline-none uppercase font-mono font-semibold"
               />
               <button
                 id="tracker-submit-btn"
                 type="submit"
-                className="bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs py-2 px-5 rounded transition cursor-pointer shrink-0"
+                className="w-full sm:w-auto bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs py-2.5 px-5 rounded transition cursor-pointer shrink-0"
               >
                 智能檢索案情
               </button>

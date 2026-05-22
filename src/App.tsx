@@ -97,23 +97,23 @@ export default function App() {
               className="space-y-12 pb-16"
             >
               {/* Carousel Hero Slider */}
-              <div className="relative h-[28rem] sm:h-[30rem] bg-neutral-950 overflow-hidden select-none">
+              <div className="relative h-[26rem] sm:h-[30rem] bg-neutral-950 overflow-hidden select-none">
                 <div className="absolute inset-0 z-0">
                   <div className={`w-full h-full bg-gradient-to-r ${slides[currentSlide].bgGradient} flex items-center transition-all duration-1000`} />
                 </div>
 
-                <div className="relative z-10 max-w-7xl mx-auto px-6 h-full flex items-center">
-                  <div className="max-w-2xl space-y-4 text-white">
-                    <span className="inline-block bg-rose-600/30 border border-rose-500/40 text-[10px] font-bold text-rose-300 px-3 py-1 rounded-full uppercase tracking-wider font-sans">
+                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center animate-fade-in">
+                  <div className="max-w-2xl space-y-3 sm:space-y-4 text-white">
+                    <span className="inline-block bg-rose-600/30 border border-rose-500/40 text-[9px] sm:text-[10px] font-bold text-rose-300 px-2.5 py-0.5 sm:py-1 rounded-full uppercase tracking-wider font-sans">
                       {slides[currentSlide].badge}
                     </span>
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-sans leading-tight">
+                    <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-sans leading-tight">
                       {lang === 'zh' ? slides[currentSlide].title : slides[currentSlide].engTitle}
                     </h2>
-                    <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-sans font-medium max-w-xl">
+                    <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-sans font-medium max-w-xl pb-2">
                       {lang === 'zh' ? slides[currentSlide].desc : slides[currentSlide].engDesc}
                     </p>
-                    <div className="pt-3">
+                    <div className="pt-1">
                       <button
                         id="carousel-action-btn"
                         onClick={() => setCurrentTab(slides[currentSlide].actionTab)}
@@ -126,11 +126,11 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Left/Right click controls */}
+                {/* Left/Right click controls (Hidden on mobile to keep typography clean) */}
                 <button
                   id="slide-prev-btn"
                   onClick={() => handleSlideChange('prev')}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-neutral-900/40 hover:bg-rose-600/60 text-white border border-white/10 transition z-20 cursor-pointer"
+                  className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-neutral-900/40 hover:bg-rose-600/60 text-white border border-white/10 transition z-20 cursor-pointer"
                   aria-label="Previous Slide"
                 >
                   <ChevronLeft className="w-5 h-5" />
@@ -138,7 +138,7 @@ export default function App() {
                 <button
                   id="slide-next-btn"
                   onClick={() => handleSlideChange('next')}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-neutral-900/40 hover:bg-rose-600/60 text-white border border-white/10 transition z-20 cursor-pointer"
+                  className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-neutral-900/40 hover:bg-rose-600/60 text-white border border-white/10 transition z-20 cursor-pointer"
                   aria-label="Next Slide"
                 >
                   <ChevronRight className="w-5 h-5" />
@@ -159,14 +159,14 @@ export default function App() {
               </div>
 
               {/* Core Portals Section (2-Column Grid) */}
-              <div className="max-w-7xl mx-auto px-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 -mt-16 relative z-20">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 -mt-8 md:-mt-16 relative z-20">
                   
                   {/* Portal 1: Personal */}
                   <div
                     id="portal-card-personal"
                     onClick={() => setCurrentTab('products-personal')}
-                    className="bg-white border border-neutral-150 p-6 rounded-2xl shadow-md hover:shadow-xl hover:border-rose-450 transition-all cursor-pointer flex flex-col justify-between group h-64"
+                    className="bg-white border border-neutral-150 p-5 sm:p-6 rounded-2xl shadow-md hover:shadow-xl hover:border-rose-450 transition-all cursor-pointer flex flex-col justify-between group h-auto min-h-[13rem] md:h-64"
                   >
                     <div className="space-y-3">
                       <div className="w-10 h-10 rounded-lg bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 group-hover:scale-110 transition-transform">
@@ -177,7 +177,7 @@ export default function App() {
                         保障包括卓越家居、專業私家商用車、全球伴海外旅遊保險等。全方位貼心護照，網上估價即可預約投保手續。
                       </p>
                     </div>
-                    <span className="text-xs font-semibold text-rose-600 flex items-center gap-1 group-hover:gap-2 transition-all">
+                    <span className="text-xs font-semibold text-rose-600 flex items-center gap-1 group-hover:gap-2 transition-all mt-4 md:mt-0">
                       <span>查閱各險種保障</span> <ChevronRight className="w-4 h-4" />
                     </span>
                   </div>
@@ -186,7 +186,7 @@ export default function App() {
                   <div
                     id="portal-card-corporate"
                     onClick={() => setCurrentTab('products-corporate')}
-                    className="bg-white border border-neutral-150 p-6 rounded-2xl shadow-md hover:shadow-xl hover:border-rose-450 transition-all cursor-pointer flex flex-col justify-between group h-64"
+                    className="bg-white border border-neutral-150 p-5 sm:p-6 rounded-2xl shadow-md hover:shadow-xl hover:border-rose-450 transition-all cursor-pointer flex flex-col justify-between group h-auto min-h-[13rem] md:h-64"
                   >
                     <div className="space-y-3">
                       <div className="w-10 h-10 rounded-lg bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 group-hover:scale-110 transition-transform">
@@ -197,7 +197,7 @@ export default function App() {
                         針對寫字樓、租舖、工廠機械運轉，提供大額火險、財產一切險、固定支出中斷利潤險等核心屏障，企業遮風避雨。
                       </p>
                     </div>
-                    <span className="text-xs font-semibold text-rose-600 flex items-center gap-1 group-hover:gap-2 transition-all">
+                    <span className="text-xs font-semibold text-rose-600 flex items-center gap-1 group-hover:gap-2 transition-all mt-4 md:mt-0">
                       <span>企業詢問直通車</span> <ChevronRight className="w-4 h-4" />
                     </span>
                   </div>

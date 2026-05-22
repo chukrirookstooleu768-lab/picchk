@@ -66,27 +66,21 @@ export default function Header({ currentTab, onTabChange, lang, setLang }: Heade
         {/* LOGO AREA */}
         <div
           id="picc-logo-container"
-          className="flex items-center gap-3 cursor-pointer select-none shrink-0"
+          className="flex items-center gap-2 sm:gap-3 cursor-pointer select-none min-w-0"
           onClick={() => handleNavClick('home')}
         >
           <img
             src="https://companieslogo.com/img/orig/601319.SS-e1539389.png"
             alt="PICC Logo"
-            className="h-10 w-auto object-contain shrink-0"
+            className="h-8 sm:h-10 w-auto object-contain shrink-0"
             id="picc-header-logo-img"
             referrerPolicy="no-referrer"
           />
 
-          <div className="flex flex-col">
-            <h1 className="text-rose-600 font-extrabold tracking-tight text-lg sm:text-xl font-sans flex items-center gap-1">
+          <div className="flex flex-col min-w-0">
+            <h1 className="text-rose-600 font-extrabold tracking-tight text-sm sm:text-lg md:text-xl font-sans truncate">
               {lang === 'zh' ? '中國人民保險（香港）' : 'PICC Hong Kong'}
-              <span className="text-[10px] bg-rose-50 text-rose-700 border border-rose-200 font-medium px-1 rounded ml-1 scale-90 origin-left">
-                {lang === 'zh' ? '有限公司' : 'LIMITED'}
-              </span>
             </h1>
-            <p className="text-[9.5px] sm:text-[10.5px] text-neutral-500 font-mono tracking-widest leading-none mt-0.5 font-medium">
-              THE PEOPLE'S INSURANCE COMPANY OF CHINA (HONG KONG) LTD.
-            </p>
           </div>
         </div>
 
@@ -184,18 +178,18 @@ export default function Header({ currentTab, onTabChange, lang, setLang }: Heade
                     <button
                       id="mobile-personal-btn"
                       onClick={() => handleNavClick('products-personal')}
-                      className="w-full text-left px-5 py-2 text-sm text-neutral-700 hover:bg-rose-50 rounded-md hover:text-rose-600 flex items-center justify-between"
+                      className="w-full text-left px-4 py-2.5 text-sm text-neutral-700 hover:bg-neutral-50 rounded-md hover:text-rose-600 flex items-center justify-between gap-2"
                     >
                       <span>個人及家庭保險</span>
-                      <span className="text-[10px] bg-neutral-100 px-1.5 rounded">家居、汽車、旅遊</span>
+                      <span className="text-[9px] bg-neutral-100 text-neutral-500 px-1.5 py-0.5 rounded shrink-0 hidden xs:inline">家居、汽車、旅遊</span>
                     </button>
                     <button
                       id="mobile-corporate-btn"
                       onClick={() => handleNavClick('products-corporate')}
-                      className="w-full text-left px-5 py-2 text-sm text-neutral-700 hover:bg-rose-50 rounded-md hover:text-rose-600 flex items-center justify-between"
+                      className="w-full text-left px-4 py-2.5 text-sm text-neutral-700 hover:bg-neutral-50 rounded-md hover:text-rose-600 flex items-center justify-between gap-2"
                     >
                       <span>企業商業大額保險</span>
-                      <span className="text-[10px] bg-neutral-100 px-1.5 rounded">火險、全險及機器險</span>
+                      <span className="text-[9px] bg-neutral-100 text-neutral-500 px-1.5 py-0.5 rounded shrink-0 hidden xs:inline">火險、全險及機器險</span>
                     </button>
                   </div>
                 );
